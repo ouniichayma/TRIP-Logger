@@ -1,0 +1,59 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Ajouter un lieu</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form (ngSubmit)="submitPlace()">
+
+    <!-- Nom du lieu -->
+    <ion-item>
+      <ion-label position="stacked">Nom du lieu</ion-label>
+      <ion-input [(ngModel)]="name" name="name" required></ion-input>
+    </ion-item>
+
+    <!-- Description -->
+    <ion-item>
+      <ion-label position="stacked">Description</ion-label>
+      <ion-textarea [(ngModel)]="description" name="description" required></ion-textarea>
+    </ion-item>
+
+    <!-- Bouton pour ajouter une photo -->
+    <ion-item>
+      <ion-button expand="block" type="button" (click)="selectPhotoSource()">📸 Ajouter une photo</ion-button>
+    </ion-item>
+
+
+
+
+
+
+
+
+
+
+
+    <!-- Afficher la photo -->
+    <ion-item *ngIf="image">
+      <img [src]="image" alt="Photo du lieu" style="width: 100%; height: 200px; object-fit: cover;" />
+    </ion-item>
+
+    <!-- Bouton pour obtenir la position -->
+    <ion-item>
+      <ion-button expand="block" type="button" (click)="selectPosition()">📍 Ajouter ma position</ion-button>
+    </ion-item>
+
+
+
+
+
+    <!-- Afficher la position -->
+    <ion-item *ngIf="lat && lng">
+      <p>Latitude: {{ lat }}, Longitude: {{ lng }}</p>
+    </ion-item>
+
+    <!-- Soumettre le formulaire -->
+    <ion-button expand="block" type="submit" class="ion-margin-top">Enregistrer le lieu</ion-button>
+  </form>
+</ion-content>

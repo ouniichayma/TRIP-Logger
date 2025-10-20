@@ -1,20 +1,93 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header translucent="true">
+  <ion-toolbar class="custom-toolbar">
+    <img src="https://fitsmallbusiness.com/wp-content/uploads/2023/01/Logo_TripLog-300x88.png" class="logo" />
+
+    <!-- ✅ Boutons à droite -->
+    <ion-buttons slot="end" class="toolbar-buttons">
+      <ion-button fill="clear" class="toolbar-btn login" (click)="login()">
+        <ion-icon name="log-in-outline" slot="start"></ion-icon>
+        <span>Connexion</span>
+      </ion-button>
+
+      <ion-button fill="solid" color="success" class="toolbar-btn register" (click)="register()">
+        <ion-icon name="person-add-outline" slot="start"></ion-icon>
+        <span>Créer</span>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+
+<ion-content fullscreen class="home-content">
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="overlay"></div>
+    <div class="hero-content">
+      <img src="https://cdn-icons-png.flaticon.com/512/854/854894.png"
+           alt="Trip Logo" class="hero-logo" />
+
+      <h1 class="hero-title">Découvre, Partage & Explore</h1>
+      <p class="hero-subtitle">
+        Partage tes aventures, découvre des lieux inspirants et connecte-toi à une communauté de voyageurs passionnés.
+      </p>
+
+  
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about-section">
+    <h2>Pourquoi utiliser Trip Logger ?</h2>
+    <p>
+      Trip Logger t’aide à documenter tes voyages, garder tes souvenirs et découvrir les expériences d’autres explorateurs.
+    </p>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <h2>🌎 Ce que tu peux faire</h2>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="4">
+          <ion-card class="feature-card">
+            <img src="https://www.opodo.fr/blog/wp-content/uploads/sites/16/2025/06/couple_en_voyage.jpg.webp" alt="Partager tes voyages" />
+            <ion-card-header>
+              <ion-card-title>Partager tes voyages</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              Publie tes photos, raconte tes expériences et fais voyager ta communauté à travers ton regard.
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="4">
+          <ion-card class="feature-card">
+            <img src="https://www.capeb.fr/www/capeb/media/aube/image/G%C3%A9olocalisation1.jpg" alt="Découvrir des lieux" />
+            <ion-card-header>
+              <ion-card-title>Découvrir des lieux</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              Explore des destinations tendance, des spots cachés et les conseils d'autres voyageurs.
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+
+        <ion-col size="12" size-md="4">
+          <ion-card class="feature-card">
+            <img src="https://lejournal.cnrs.fr/sites/default/files/styles/visuel_principal/public/assets/images/129714169-72dpi.jpg" alt="Créer des souvenirs" />
+            <ion-card-header>
+              <ion-card-title>Créer des souvenirs</ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+              Garde une trace de tes aventures et revis-les quand tu veux grâce à ton journal de voyage numérique.
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </section>
+
 </ion-content>

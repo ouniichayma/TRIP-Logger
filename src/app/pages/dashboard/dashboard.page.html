@@ -1,0 +1,263 @@
+<ion-header [translucent]="true" class="modern-header glass-header">
+  <ion-toolbar class="toolbar-gradient">
+    <!-- Avatar utilisateur -->
+    <ion-buttons slot="start">
+      <ion-button class="avatar-btn" (click)="openProfile()">
+        <ion-avatar class="user-avatar shadow-sm">
+          <img [src]="user?.photoURL || 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTCDJUI13St82rijrUFOfrsGa3LGVUKxm7fK58OdMA0SEruj4OV7-Q9N_YNYNbiyoFicpI&usqp=CAU'" alt="Avatar" />
+        </ion-avatar>
+      </ion-button>
+    </ion-buttons>
+
+    <!-- Titre -->
+    <ion-title class="app-title">
+      <ion-icon name="earth-outline" class="title-icon"></ion-icon>
+      <span>TRIP Logger</span>
+    </ion-title>
+
+    <!-- Actions rapides -->
+    <ion-buttons slot="end">
+      <ion-button fill="clear" class="icon-btn" (click)="openFilters()" title="Filtres">
+        <ion-icon slot="icon-only" name="filter"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="icon-btn" (click)="refreshData()" title="Rafraîchir">
+        <ion-icon slot="icon-only" name="refresh"></ion-icon>
+      </ion-button>
+      <ion-button fill="clear" class="icon-btn" (click)="logout()" title="Déconnexion">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="modern-dashboard">
+
+  <!-- Bannière de bienvenue -->
+  <section class="hero-banner">
+    <div class="welcome-text">
+      <h1>👋 Bonjour {{ user?.email || 'Explorateur' }} !</h1>
+      <p>Prêt à découvrir le monde autour de vous ?</p>
+    </div>
+    <div class="weather-widget" *ngIf="weather">
+      <ion-icon [name]="weather.icon"></ion-icon>
+      <span>{{ weather.temp }}°C</span>
+    </div>
+  </section>
+
+  <!-- Barre de recherche et filtres -->
+  <section class="search-section glass-card">
+    <ion-searchbar
+    style="color: aliceblue;"
+      placeholder="Rechercher un lieu, une ville..."
+      (ionInput)="onSearch($event)"
+      class="modern-searchbar">
+    </ion-searchbar>
+
+    <div class="quick-filters">
+      <ion-chip *ngFor="let f of filters" 
+                [outline]="activeFilter !== f.key"
+                (click)="setFilter(f.key)"
+                class="filter-chip">
+        <ion-icon [name]="f.icon" [color]="f.color"></ion-icon>
+        <ion-label>{{ f.label }}</ion-label>
+      </ion-chip>
+    </div>
+  </section>
+
+  <!-- Statistiques -->
+  <section class="stats-grid">
+    <ion-card class="stat-card" color="primary">
+      <ion-card-content>
+        <ion-icon name="location-outline"></ion-icon>
+        <div>
+          <h3>{{ totalPlaces }}</h3>
+          <p>Lieux enregistrés</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card" color="success">
+      <ion-card-content>
+        <ion-icon name="chatbubbles-outline"></ion-icon>
+        <div>
+          <h3>{{ totalComments }}</h3>
+          <p>Commentaires</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card" color="warning">
+      <ion-card-content>
+        <ion-icon name="star-outline"></ion-icon>
+        <div>
+          <h3>{{ totalRatings }}</h3>
+          <p>Évaluations</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card" color="tertiary">
+      <ion-card-content>
+        <ion-icon name="trending-up-outline"></ion-icon>
+        <div>
+          <h3>{{ averageRating | number:'1.1-1' }}</h3>
+          <p>Note moyenne</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </section>
+
+  <!-- Carte interactive -->
+  <section *ngIf="showMap" class="map-container glass-card">
+    <div class="map-header">
+      <h2><ion-icon name="map-outline"></ion-icon> Carte interactive</h2>
+      <ion-button fill="clear" size="small" (click)="toggleMap()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </div>
+    <app-map-view [places]="filteredPlaces"></app-map-view>
+  </section>
+
+  <!-- Lieux -->
+ <section class="places-section">
+  <div class="section-header">
+    <h2><ion-icon name="compass-outline"></ion-icon> Lieux à découvrir</h2>
+    <div class="actions">
+      <ion-button fill="outline" (click)="toggleMap()">
+        <ion-icon slot="start" [name]="showMap ? 'map-outline' : 'map'"></ion-icon>
+        {{ showMap ? 'Masquer carte' : 'Afficher carte' }}
+      </ion-button>
+      <ion-button color="primary" (click)="addPlace()">
+        <ion-icon slot="start" name="add-circle-outline"></ion-icon>
+        Ajouter un lieu
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Aucune donnée -->
+  <div *ngIf="filteredPlaces.length === 0 && !isLoading" class="empty-state">
+    <ion-icon name="search-outline"></ion-icon>
+    <h3>Aucun lieu trouvé</h3>
+    <p *ngIf="searchTerm">Aucun résultat pour "{{ searchTerm }}"</p>
+    <p *ngIf="!searchTerm">Commencez par ajouter votre premier lieu !</p>
+    <ion-button (click)="addPlace()" color="primary">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Ajouter un lieu
+    </ion-button>
+  </div>
+
+  <!-- Affichage en grille -->
+  <div *ngIf="isGridView" class="modern-grid">
+    <ion-card *ngFor="let p of filteredPlaces; trackBy: trackByPlaceId" class="place-card">
+      <img [src]="p.imageUrl || 'assets/placeholder-image.jpg'" class="place-image" />
+
+      <ion-card-header>
+        <ion-card-title style="color: aliceblue;">{{ p.name }}</ion-card-title>
+     
+      </ion-card-header>
+
+      <ion-card-content>
+        <p>{{ p.description | truncate:120 }}</p>
+
+<!-- ⭐ Note moyenne - VERSION EMOJI -->
+<div class="rating-display">
+  <span 
+    *ngFor="let star of [1,2,3,4,5]"
+    [style.color]="star <= getAverageRating(p.ratings) ? 'gold' : 'lightgray'"
+    style="font-size: 20px; cursor: default;">
+    {{ star <= getAverageRating(p.ratings) ? '★' : '☆' }}
+  </span>
+  <span *ngIf="p.ratings?.length">({{ getAverageRating(p.ratings) }} / 5)</span>
+  <span *ngIf="!p.ratings?.length" class="empty-info">Aucune note</span>
+</div>
+
+<!-- ✏️ Ajout de note - VERSION EMOJI -->
+<div class="rating-stars">
+  <span 
+    *ngFor="let star of [1,2,3,4,5]"
+    (click)="setUserRating(p.id, star)"
+    [style.color]="star <= (userRatings[p.id] || 0) ? 'gold' : 'lightgray'"
+    style="cursor: pointer; font-size: 24px;">
+    {{ star <= (userRatings[p.id] || 0) ? '★' : '☆' }}
+  </span>
+  <span>{{ userRatings[p.id] || 0 }} / 5</span>
+  <ion-button 
+    *ngIf="userRatings[p.id] > 0"
+    size="small" 
+    fill="clear"
+    (click)="addRating(p.id, userRatings[p.id])">
+    Valider
+  </ion-button>
+</div>
+
+
+
+        <hr />
+
+        <!-- 💬 Liste des commentaires -->
+        <div *ngIf="p.comments?.length; else noComments">
+          <div class="comment" *ngFor="let c of p.comments">
+            <strong>{{ c.user }}</strong>
+            <p>{{ c.text }}</p>
+            <small>{{ c.createdAt | timeAgo }}</small>
+          </div>
+        </div>
+
+        <ng-template #noComments>
+          <p class="empty-info">Aucun commentaire pour le moment</p>
+        </ng-template>
+
+      <!-- ➕ Ajout d’un commentaire -->
+
+
+<!-- ➕ Ajout d'un commentaire - AVEC SVG -->
+<ion-item class="comment-input" lines="none">
+  <ion-input 
+    #commentInput 
+    placeholder="Écrivez un commentaire..."
+    (keyup.enter)="addComment(p.id, commentInput.value?.toString() || '')">
+  </ion-input>
+  
+  <button 
+    slot="end" 
+    class="send-btn"
+    (click)="addComment(p.id, commentInput.value?.toString() || '')">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M2 21L23 12L2 3V10L17 12L2 14V21Z" fill="#4e8ef7"/>
+    </svg>
+  </button>
+</ion-item>
+
+
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Mode liste -->
+  <ion-list *ngIf="!isGridView">
+    <ion-item *ngFor="let place of filteredPlaces" (click)="openPlaceDetails(place)" button>
+      <ion-thumbnail slot="start">
+        <img [src]="place.imageUrl || 'assets/placeholder-image.jpg'" />
+      </ion-thumbnail>
+      <ion-label>
+        <h3>{{ place.name }}</h3>
+        <p>{{ place.description | truncate:80 }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Chargement -->
+  <div *ngIf="isLoading" class="loading-section">
+    <ion-spinner color="primary"></ion-spinner>
+    <p>Chargement...</p>
+  </div>
+</section>
+
+  <!-- Bouton flottant -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" class="pulse-fab" (click)="addPlace()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,106 @@
+.login-content {
+  --background: linear-gradient(to bottom right, #92E6A7, #A7E9E3, #89CFF0);
+  color: #004b49;
+  font-family: "Poppins", sans-serif;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+
+  height: 100vh;
+  padding: 0;
+}
+
+.login-container {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+    max-height: 600px;
+  text-align: center;
+  animation: fadeIn 0.8s ease-in-out;
+  margin: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-logo {
+  width: 80px;
+  margin-bottom: 1rem;
+}
+
+.login-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #00796b;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  font-size: 0.95rem;
+  color: #00695c;
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
+
+.login-item {
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.85);
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  --padding-start: 10px;
+}
+
+ion-icon {
+  color: #00796b;
+  font-size: 1.2rem;
+}
+
+.login-btn {
+  margin-top: 1rem;
+  --background: linear-gradient(135deg, #5ec2a2, #59b8e4);
+  --border-radius: 20px;
+  --box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: none;
+}
+
+.login-btn:hover {
+  filter: brightness(1.1);
+  transform: scale(1.03);
+  transition: 0.3s ease;
+}
+
+.register-link {
+  margin-top: 1.5rem;
+  color: #004b49;
+}
+
+.register-link ion-button {
+  --color: #00796b;
+  font-weight: 500;
+  text-transform: none;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    padding: 1.5rem;
+  }
+
+  .login-title {
+    font-size: 1.3rem;
+  }
+}
