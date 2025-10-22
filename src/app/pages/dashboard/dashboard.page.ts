@@ -11,6 +11,15 @@ import { debounceTime, distinctUntilChanged, map } from 'rxjs/operators';
 import { TimeAgoPipe } from 'src/app/pipes/time-ago-pipe';
 import { TruncatePipe } from 'src/app/pipes/truncate-pipe';
 
+
+
+import { ModalController } from '@ionic/angular';
+import { WeatherModalComponent } from 'src/app/weather-modal/weather-modal.component';
+import { WeatherService } from 'src/app/services/weather-service';
+import { HttpClientModule } from '@angular/common/http';
+
+
+
 interface Comment {
   id: string;
   user: string;
@@ -56,7 +65,8 @@ interface Weather {
     MapViewComponent, 
     FormsModule,
     TruncatePipe,
-    TimeAgoPipe
+    TimeAgoPipe,
+     HttpClientModule 
   ]
 })
 export class DashboardPage implements OnInit, OnDestroy {
@@ -108,7 +118,8 @@ export class DashboardPage implements OnInit, OnDestroy {
   private firestore = inject(Firestore);
   private toastCtrl = inject(ToastController);
 
-  constructor(private router: Router, public auth: AuthService) {
+  constructor(private router: Router, public auth: AuthService,  private weatherService: WeatherService,
+  private modalCtrl: ModalController) {
     this.searchSubject.pipe(
       debounceTime(300),
       distinctUntilChanged()
@@ -364,9 +375,7 @@ export class DashboardPage implements OnInit, OnDestroy {
     return place.id;
   }
 
-  openPlaceDetails(place: Place) {
-    this.router.navigate(['/place-details', place.id]);
-  }
+
 
   openProfile() {
     this.router.navigateByUrl('/profile');
@@ -414,4 +423,78 @@ export class DashboardPage implements OnInit, OnDestroy {
     });
     await toast.present();
   }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+
+
+
+async openPlaceDetails(place: Place) {
+  try {
+    const weather = await this.weatherService.getWeather(place.lat, place.lng).toPromise();
+
+    const modal = await this.modalCtrl.create({
+      component: WeatherModalComponent,
+      componentProps: { place, weather },
+      breakpoints: [0, 0.5, 0.8],
+      initialBreakpoint: 0.7,
+      cssClass: 'weather-modal'
+    });
+
+    await modal.present();
+  } catch (error) {
+    console.error('Erreur lors du chargement météo:', error);
+    this.presentToast('Impossible de récupérer la météo pour ce lieu', 'warning');
+  }
+}
+
+
+
+
+*/
+
+
+
+
+
+async openPlaceDetails(place: Place) {
+  try {
+    console.log('Récupération météo pour :', place);
+    const weather = await this.weatherService.getWeather(place.lat, place.lng).toPromise();
+    console.log('Données météo reçues :', weather);
+
+    const modal = await this.modalCtrl.create({
+      component: WeatherModalComponent,
+      componentProps: { place, weather },
+      cssClass: 'weather-modal'
+    });
+
+    await modal.present();
+  } catch (error) {
+    console.error('Erreur détaillée météo:', error);
+    this.presentToast('Impossible de récupérer la météo pour ce lieu', 'warning');
+  }
+}
+
+
+
+
+
+
+
+
 }

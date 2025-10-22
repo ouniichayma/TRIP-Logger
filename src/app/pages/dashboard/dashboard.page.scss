@@ -515,3 +515,29 @@ ion-icon {
     border-radius: 8px;
   }
 }
+
+
+
+
+
+
+
+
+
+.weather-modal {
+  --width: 90%;
+  --max-width: 400px;
+  --height: auto;
+  --border-radius: 20px;
+  --backdrop-opacity: 0.4;
+  align-items: center;
+  justify-content: center;
+  display: flex !important; /* ✅ Pour centrer le contenu */
+}
+
+.weather-modal::part(content) {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+  overflow: hidden;
+}

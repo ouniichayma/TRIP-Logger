@@ -23,6 +23,7 @@ import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 
 import {  initializeFirestore, persistentLocalCache, memoryLocalCache } from '@angular/fire/firestore';
+import { provideHttpClient } from '@angular/common/http';
 
 defineCustomElements(window);
 
@@ -34,6 +35,7 @@ defineCustomElements(window);
 bootstrapApplication(AppComponent, {
   providers: [
     provideRouter(routes),
+      provideHttpClient(),
     provideIonicAngular(),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
 

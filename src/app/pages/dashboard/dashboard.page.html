@@ -119,7 +119,7 @@
   </section>
 
   <!-- Lieux -->
- <section class="places-section">
+ <section class="places-section" >
   <div class="section-header">
     <h2><ion-icon name="compass-outline"></ion-icon> Lieux à découvrir</h2>
     <div class="actions">
@@ -147,8 +147,8 @@
   </div>
 
   <!-- Affichage en grille -->
-  <div *ngIf="isGridView" class="modern-grid">
-    <ion-card *ngFor="let p of filteredPlaces; trackBy: trackByPlaceId" class="place-card">
+  <div *ngIf="isGridView" class="modern-grid" >
+    <ion-card *ngFor="let p of filteredPlaces; trackBy: trackByPlaceId" class="place-card" (click)="openPlaceDetails(p)">
       <img [src]="p.imageUrl || 'assets/placeholder-image.jpg'" class="place-image" />
 
       <ion-card-header>
