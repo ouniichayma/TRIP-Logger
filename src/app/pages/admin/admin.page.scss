@@ -1,0 +1,146 @@
+:root {
+  --color-vert-nature: #2ecc71;
+  --color-bleu-plage: #3498db;
+  --color-orange-alert: #f39c12;
+  --color-bg: #f6f9fc;
+  --color-text-dark: #2d3436;
+}
+
+.modern-toolbar {
+  background: linear-gradient(135deg, var(--color-bleu-plage), var(--color-vert-nature));
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.4rem;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.stat-card {
+  border-radius: 20px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transition: transform 0.3s ease;
+}
+.stat-card:hover { transform: translateY(-6px); }
+.stat-users { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+.stat-admins { background: linear-gradient(135deg, #3498db, #2980b9); }
+.stat-pending { background: linear-gradient(135deg, #f39c12, #d35400); }
+
+.modern-card {
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-top: 1rem;
+}
+
+ion-searchbar {
+  --background: #f0f8ff;
+  --border-radius: 15px;
+  margin-bottom: 1rem;
+}
+
+ion-list ion-item {
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.place-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.place-item ion-thumbnail img {
+  border-radius: 10px;
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+}
+
+.comments-section {
+  margin-top: 8px;
+  background: #3a3a3b;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.charts-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-wrap: wrap; /* pour s’adapter si l’écran est petit */
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.charts-container canvas {
+  width: 45% !important;  /* ajuste à ~moitié de la largeur */
+  max-width: 400px;       /* limite la taille max */
+  height: 250px !important; /* réduit la hauteur */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding: 10px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

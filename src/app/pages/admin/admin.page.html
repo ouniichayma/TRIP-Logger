@@ -1,13 +1,186 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>admin</ion-title>
+<ion-header translucent="true">
+  <ion-toolbar class="modern-toolbar">
+    <ion-title>
+      ⚙️ Tableau de Bord Admin
+    </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">admin</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="modern-dashboard ion-padding">
+
+ 
+  <div class="stats-grid">
+    <ion-card class="stat-card stat-users">
+      <ion-card-header>
+        <ion-icon name="people-outline"></ion-icon>
+        <ion-card-title>Utilisateurs</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h2>{{ totalUsers }}</h2>
+        <p>Comptes enregistrés</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card stat-admins">
+      <ion-card-header>
+        <ion-icon name="person-circle-outline"></ion-icon>
+        <ion-card-title>Admins</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h2>{{ totalAdmins }}</h2>
+        <p>Administrateurs actifs</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="stat-card stat-pending">
+      <ion-card-header>
+        <ion-icon name="time-outline"></ion-icon>
+        <ion-card-title>En attente</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <h2>{{ pendingAdmins }}</h2>
+        <p>Admins à approuver</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+ 
+  <div class="charts-container">
+    <canvas id="usersChart"></canvas>
+    <canvas id="placesChart"></canvas>
+  </div>
+
+ 
+  <ion-row class="ion-justify-content-between ion-align-items-center ion-margin-bottom">
+    <ion-button color="success" (click)="generateReport()">📄 Générer rapport</ion-button>
+    <ion-button color="tertiary" (click)="loadUsers()">🔄 Recharger</ion-button>
+  </ion-row>
+
+
+  <ion-segment value="users" (ionChange)="segmentChanged($event)">
+    <ion-segment-button value="users">Utilisateurs</ion-segment-button>
+    <ion-segment-button value="places">Lieux</ion-segment-button>
+  </ion-segment>
+
+
+  <ion-card *ngIf="activeSegment === 'users'" class="modern-card">
+    <ion-card-header>
+      <ion-card-title>📋 Gestion des utilisateurs</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-searchbar [(ngModel)]="searchTerm" placeholder="🔎 Rechercher un utilisateur..."></ion-searchbar>
+      <ion-list>
+        <ion-item *ngFor="let user of filteredUsers()" lines="full">
+         <ion-avatar slot="start">
+            <img [src]="generateAvatar(user.email)" />
+          </ion-avatar>
+          <ion-label>
+            <h2>{{ user.displayName || 'Utilisateur' }}</h2>
+            <p>{{ user.email }}</p>
+            <small>Rôle: {{ user.role }} | Approuvé: {{ user.approved ? '✅' : '❌' }}</small>
+          </ion-label>
+          <ion-button *ngIf="!user.approved && user.role === 'admin'" fill="outline" color="success" size="small" (click)="approveUser(user)">Approuver</ion-button>
+          <ion-button fill="clear" color="danger" size="small" (click)="deleteUser(user)">Supprimer</ion-button>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
+  
+  <ion-card *ngIf="activeSegment === 'places'" class="modern-card">
+    <ion-card-header>
+      <ion-card-title>🗺️ Gestion des Lieux & Commentaires</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-item *ngFor="let p of places" class="place-item">
+          <ion-thumbnail slot="start">
+            <img [src]="p.imageUrl || 'assets/placeholder-image.jpg'" />
+          </ion-thumbnail>
+          <ion-label>
+            <h2>{{ p.name }}</h2>
+            <p class="desc">{{ p.description | slice:0:80 }}...</p>
+            <p class="meta">🧭 Créé: {{ p.createdAt | timeAgo }}</p>
+            <div *ngIf="p.comments?.length" class="comments-section">
+              <h4>💬 Commentaires :</h4>
+              <div *ngFor="let c of p.comments" class="comment-card">
+                <p><strong>{{ c.user }}</strong> — {{ c.text }}</p>
+                <small>{{ c.createdAt | timeAgo }}</small>
+                <ion-button fill="clear" color="danger" size="small" (click)="removeComment(p, c)">Supprimer</ion-button>
+              </div>
+            </div>
+          </ion-label>
+          <div slot="end">
+            <ion-button fill="clear" color="danger" size="small" (click)="deletePlace(p)">Supprimer</ion-button>
+          </div>
+        </ion-item>
+      </ion-list>
+    </ion-card-content>
+  </ion-card>
+
 </ion-content>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

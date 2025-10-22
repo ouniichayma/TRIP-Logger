@@ -19,7 +19,17 @@ import { enableProdMode } from '@angular/core';
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
 
 
+
+
+
+import {  initializeFirestore, persistentLocalCache, memoryLocalCache } from '@angular/fire/firestore';
+
 defineCustomElements(window);
+
+
+
+
+
 
 bootstrapApplication(AppComponent, {
   providers: [
@@ -27,17 +37,18 @@ bootstrapApplication(AppComponent, {
     provideIonicAngular(),
     { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
 
-    // 🔹 Initialisation Firebase via AngularFire
+    // 🔹 Initialisation Firebase
     provideFirebaseApp(() => initializeApp(firebaseConfig)),
     provideAuth(() => getAuth()),
-    provideFirestore(() => getFirestore()),
+
+    // ❌ Désactiver la persistance IndexedDB (pas de cache offline)
+    provideFirestore(() => {
+      const firestore = initializeFirestore(initializeApp(firebaseConfig), {
+        localCache: memoryLocalCache()
+      });
+      return firestore;
+    }),
+
     provideStorage(() => getStorage())
   ]
-},
-
-
-
-
-
-
-).catch(err => console.error(err));
+}).catch(err => console.error('Erreur de démarrage Firebase:', err));

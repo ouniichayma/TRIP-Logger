@@ -12,6 +12,7 @@ import { TimeAgoPipe } from 'src/app/pipes/time-ago-pipe';
 import { TruncatePipe } from 'src/app/pipes/truncate-pipe';
 
 interface Comment {
+  id: string;
   user: string;
   text: string;
   createdAt: any;
@@ -387,6 +388,9 @@ export class DashboardPage implements OnInit, OnDestroy {
       const placeRef = doc(this.firestore, `places/${placeId}`);
       await updateDoc(placeRef, {
         comments: arrayUnion({ 
+  
+          id: `${placeId}_${new Date().getTime()}`,
+          
           user: this.user?.displayName || this.user?.email || 'Utilisateur', 
           text: trimmedComment, 
           createdAt: new Date() 
@@ -394,6 +398,8 @@ export class DashboardPage implements OnInit, OnDestroy {
       });
       
       this.presentToast('Commentaire ajouté ✅', 'success');
+      // reinitialiser le champs de commentaire
+      this.loadPlaces();
     } catch (error) {
       this.presentToast('Erreur lors de l\'ajout du commentaire', 'error');
     }
